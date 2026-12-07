@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBT Informatika Kelas 7 — Sistem Komputer & Pengolah Data</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .header-bar {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 18px 24px;
+      border-radius: var(--radius);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .header-title h1 { font-size: 1.25rem; font-weight: 700; }
+    .header-title p { font-size: 0.85rem; opacity: 0.9; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 20px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Form & Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 18px 0;
+    }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    input[type="text"], input[type="password"], input[type="url"], select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    /* Info Paket Ujian */
+    .exam-package {
+      background: var(--primary-light);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 16px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .exam-package h3 { color: var(--primary-dark); font-size: 1.05rem; margin-bottom: 4px; }
+    .exam-package p { color: var(--muted); font-size: 0.88rem; }
+    .pill-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1px solid #93c5fd;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-warning { background: var(--warning-bg); color: #92400e; border: 1px solid #fcd34d; }
+    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; }
+
+    /* Exam Layout */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 820px) { .exam-layout { grid-template-columns: 1fr; } }
+
+    .timer-box {
+      background: #fff;
+      color: var(--primary-dark);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-box.danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse { 50% { opacity: 0.7; } }
+
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .topic-tag {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    /* Mini Spreadsheet Table */
+    .sheet-preview {
+      margin: 12px 0 18px;
+      overflow-x: auto;
+    }
+    .sheet-table {
+      border-collapse: collapse;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.88rem;
+      background: #fff;
+      min-width: 340px;
+    }
+    .sheet-table th, .sheet-table td {
+      border: 1px solid #94a3b8;
+      padding: 6px 12px;
+      text-align: center;
+    }
+    .sheet-table th {
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 700;
+    }
+    .sheet-table td.left { text-align: left; }
+    .sheet-table td.formula-cell {
+      background: #fef9c3;
+      font-weight: 700;
+      color: #854d0e;
+    }
+
+    /* Options */
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: #fff;
+    }
+    .option-item:hover { border-color: var(--primary); background: #f8fafc; }
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-item.selected .option-letter {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .nav-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    /* Number Grid */
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .num-btn {
+      height: 38px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .num-btn.active { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(29,78,216,0.25); }
+    .num-btn.answered { background: var(--success); color: #fff; border-color: var(--success); }
+    .num-btn.doubt { background: #f59e0b; color: #fff; border-color: #f59e0b; }
+
+    .legend {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .legend span { display: flex; align-items: center; gap: 8px; }
+    .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+    /* Result Page */
+    .score-hero {
+      text-align: center;
+      padding: 24px 16px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border-radius: 14px;
+      border: 1px solid #bfdbfe;
+      margin-bottom: 20px;
+    }
+    .score-big {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 640px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-box .val { font-size: 1.25rem; font-weight: 700; }
+    .stat-box .lbl { font-size: 0.78rem; color: var(--muted); }
+
+    .sync-banner {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .sync-pending { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+    .sync-ok { background: var(--success-bg); color: #166534; border: 1px solid #86efac; }
+    .sync-warn { background: var(--warning-bg); color: #92400e; border: 1px solid #fcd34d; }
+
+    .review-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .review-item.correct { border-left: 5px solid var(--success); }
+    .review-item.wrong { border-left: 5px solid var(--danger); }
+    .explanation {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 620px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <div class="header-bar">
+      <div class="header-title">
+        <h1>CBT Informatika Kelas 7</h1>
+        <p>Evaluasi Pembelajaran: Sistem Komputer &amp; Perkakas Pengolah Data</p>
+      </div>
+      <div id="headerRight">
+        <span class="badge">Kurikulum Merdeka • Rombel 7A–7I</span>
+      </div>
+    </div>
+
+    <!-- HALAMAN 1: IDENTITAS & MULAI -->
+    <div id="startView" class="card">
+      <h2 style="margin-bottom: 6px;">Identitas Peserta Evaluasi</h2>
+      <p style="color: var(--muted); font-size: 0.92rem;">
+        Silakan isi nama lengkap dan pilih rombel kelas Anda sebelum memulai tes.
+      </p>
+
+      <div class="form-grid">
+        <div>
+          <label for="studentName">Nama Lengkap Siswa</label>
+          <input type="text" id="studentName" placeholder="Contoh: Ahmad Budi Santoso" autocomplete="off" />
+        </div>
+        <div>
+          <label for="studentClass">Rombel / Kelas</label>
+          <select id="studentClass">
+            <option value="">-- Pilih Rombel (7A - 7I) --</option>
+            <option value="7A">Kelas 7A</option>
+            <option value="7B">Kelas 7B</option>
+            <option value="7C">Kelas 7C</option>
+            <option value="7D">Kelas 7D</option>
+            <option value="7E">Kelas 7E</option>
+            <option value="7F">Kelas 7F</option>
+            <option value="7G">Kelas 7G</option>
+            <option value="7H">Kelas 7H</option>
+            <option value="7I">Kelas 7I</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="exam-package">
+        <div>
+          <h3>Paket Evaluasi Lengkap (Terpadu)</h3>
+          <p>10 Soal Sistem Komputer + 10 Soal Perkakas Pengolah Data (Spreadsheet)</p>
+        </div>
+        <div class="pill-group">
+          <span class="pill">20 Soal Pilihan Ganda</span>
+          <span class="pill">Durasi 30 Menit</span>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 20px;">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn btn-outline" onclick="openModal('materiModal')">📖 Ringkasan Materi Kilat</button>
+          <button class="btn btn-outline" onclick="openTeacherAuth()">⚙️ Pengaturan Drive Guru</button>
+        </div>
+        <button class="btn btn-primary" onclick="startExam()">Mulai Evaluasi Sekarang →</button>
+      </div>
+
+      <div id="webhookStatusHome" style="margin-top: 14px; font-size: 0.82rem; color: var(--muted);"></div>
+    </div>
+
+    <!-- HALAMAN 2: UJIAN CBT -->
+    <div id="examView" class="hidden">
+      <div class="exam-layout">
+        <!-- Kolom Soal -->
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+            <span id="questionCounter" style="font-weight: 700; color: var(--primary);">Soal 1 dari 20</span>
+            <span id="studentBadge" style="font-size: 0.85rem; color: var(--muted); font-weight: 600;"></span>
+          </div>
+          <div class="progress-wrap">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+
+          <span id="topicTag" class="topic-tag">Sistem Komputer</span>
+          <div id="questionText" class="question-text"></div>
+          <div id="questionMedia" class="sheet-preview hidden"></div>
+          <div id="optionsContainer" class="options-list"></div>
+
+          <div class="nav-actions">
+            <button class="btn btn-outline" id="prevBtn" onclick="prevQuestion()">← Sebelumnya</button>
+            <button class="btn btn-warning" id="doubtBtn" onclick="toggleDoubt()">🚩 Tandai Ragu-ragu</button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Selanjutnya →</button>
+          </div>
+        </div>
+
+        <!-- Panel Navigator -->
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <strong style="font-size: 0.95rem;">Navigator Soal</strong>
+            <div id="timerDisplay" class="timer-box">30:00</div>
+          </div>
+          <div id="numGrid" class="num-grid"></div>
+          <div class="legend">
+            <span><i class="dot" style="background: var(--success);"></i> Sudah dijawab</span>
+            <span><i class="dot" style="background: #f59e0b;"></i> Ragu-ragu</span>
+            <span><i class="dot" style="background: #e2e8f0; border: 1px solid #94a3b8;"></i> Belum dijawab</span>
+          </div>
+          <button class="btn btn-success" style="width: 100%; margin-top: 16px;" onclick="confirmSubmit()">
+            ✅ Selesai &amp; Kumpulkan
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HALAMAN 3: HASIL & PEMBAHASAN -->
+    <div id="resultView" class="hidden">
+      <div class="card">
+        <div id="syncBanner" class="sync-banner sync-pending no-print">
+          <span id="syncText">⏳ Mengirim hasil evaluasi ke Google Drive Guru...</span>
+          <button id="retrySyncBtn" class="btn btn-sm btn-outline hidden" onclick="sendToGoogleDrive()">Kirim Ulang</button>
+        </div>
+
+        <div class="score-hero">
+          <p id="resultStudentInfo" style="font-weight: 700; color: var(--muted); margin-bottom: 4px;"></p>
+          <div id="finalScore" class="score-big">0</div>
+          <div id="predicateBadge" style="font-weight: 700; font-size: 1.05rem; margin-top: 6px;"></div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div id="statCorrect" class="val" style="color: var(--success);">0</div>
+            <div class="lbl">Jawaban Benar</div>
+          </div>
+          <div class="stat-box">
+            <div id="statWrong" class="val" style="color: var(--danger);">0</div>
+            <div class="lbl">Jawaban Salah</div>
+          </div>
+          <div class="stat-box">
+            <div id="statSisKom" class="val" style="color: var(--primary);">0%</div>
+            <div class="lbl">Sistem Komputer</div>
+          </div>
+          <div class="stat-box">
+            <div id="statSpreadsheet" class="val" style="color: #0369a1;">0%</div>
+            <div class="lbl">Pengolah Data</div>
+          </div>
+        </div>
+
+        <div class="no-print" style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-between; margin-bottom: 18px;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-outline btn-sm" onclick="filterReview('all')">Semua Pembahasan</button>
+            <button class="btn btn-outline btn-sm" onclick="filterReview('wrong')">Jawaban Salah Saja</button>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-outline btn-sm" onclick="downloadCSV()">📥 Unduh Rekap CSV</button>
+            <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Cetak Laporan</button>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom: 12px;">Pembahasan Soal</h3>
+        <div id="reviewContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL RINGKASAN MATERI -->
+  <div id="materiModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>📖 Ringkasan Materi Informatika Kelas 7</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeModal('materiModal')">✕</button>
+      </div>
+      <h4 style="color: var(--primary); margin-bottom: 6px;">1. Sistem Komputer</h4>
+      <ul style="padding-left: 20px; margin-bottom: 14px; font-size: 0.9rem;">
+        <li><strong>Hardware (Perangkat Keras):</strong> Input (Keyboard, Mouse, Scanner), Proses (CPU: ALU &amp; CU), Output (Monitor, Printer, Proyektor), Storage (RAM bersifat sementara/volatile; SSD/HDD bersifat permanen).</li>
+        <li><strong>Software (Perangkat Lunak):</strong> Sistem Operasi (Windows, Linux, Android) dan Aplikasi (Browser, Pengolah Kata/Angka).</li>
+        <li><strong>Brainware:</strong> Pengguna yang mengoperasikan komputer.</li>
+        <li><strong>Bilangan Biner:</strong> Komputer memproses data dalam basis 2 (0 dan 1). Contoh: <code>1010</code> biner = (1×8)+(0×4)+(1×2)+(0×1) = <strong>10</strong> desimal.</li>
+      </ul>
+      <h4 style="color: var(--primary); margin-bottom: 6px;">2. Perkakas Pengolah Data (Spreadsheet)</h4>
+      <ul style="padding-left: 20px; font-size: 0.9rem;">
+        <li><strong>Sel &amp; Range:</strong> Pertemuan kolom &amp; baris disebut Sel (misal <code>B3</code>). Kumpulan sel disebut Range (misal <code>B2:B10</code>).</li>
+        <li><strong>Rumus Dasar:</strong> Wajib diawali tanda <code>=</code>. Fungsi utama: <code>=SUM()</code> menjumlahkan, <code>=AVERAGE()</code> rata-rata, <code>=MAX()</code> tertinggi, <code>=MIN()</code> terendah, <code>=COUNT()</code> menghitung sel berisi angka, dan <code>=IF(syarat;"benar";"salah")</code> untuk uji logika.</li>
+        <li><strong>Referensi Absolut:</strong> Menggunakan tanda dolar (<code>$B$1</code>) agar alamat sel tidak berubah saat rumus disalin ke bawah/samping.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- MODAL PENGATURAN DRIVE GURU -->
+  <div id="teacherModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>⚙️ Pengaturan Rekap Google Drive Guru</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeModal('teacherModal')">✕</button>
+      </div>
+      <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 12px;">
+        Tempel <strong>URL Web App Google Apps Script</strong> Anda di bawah ini agar hasil ujian siswa rombel <strong>7A–7I</strong> otomatis tersimpan ke Google Sheets.
+      </p>
+      <label for="webhookInput">URL Web App Google Apps Script (berakhiran /exec)</label>
+      <input type="url" id="webhookInput" placeholder="https://script.google.com/macros/s/xxxxx/exec" />
+
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px;">
+        <button class="btn btn-primary btn-sm" onclick="saveWebhook()">Simpan &amp; Tes Koneksi</button>
+        <button class="btn btn-outline btn-sm" onclick="copyStudentLink()">🔗 Salin Link Ujian Siswa</button>
+      </div>
+      <p id="teacherFeedback" style="font-size: 0.84rem; margin-top: 10px; font-weight: 600;"></p>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI KUMPULKAN -->
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width: 440px; text-align: center;">
+      <h3 style="margin-bottom: 8px;">Kumpulkan Jawaban Sekarang?</h3>
+      <p id="confirmSummary" style="font-size: 0.92rem; color: var(--muted); margin-bottom: 18px;"></p>
+      <div style="display: flex; justify-content: center; gap: 10px;">
+        <button class="btn btn-outline" onclick="closeModal('confirmModal')">Periksa Lagi</button>
+        <button class="btn btn-success" onclick="finishExam()">Ya, Kumpulkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ================= BANK SOAL LENGKAP (20 SOAL) =================
+    const QUESTIONS = [
+      // --- 10 SOAL SISTEM KOMPUTER ---
+      {
+        topic: "Sistem Komputer",
+        q: "Dalam sistem komputer, komponen yang berperan sebagai pengguna atau manusia yang mengoperasikan serta mengendalikan perangkat komputer disebut...",
+        options: ["Hardware", "Software", "Brainware", "Firmware"],
+        answer: 2,
+        exp: "Brainware adalah manusia yang menggunakan dan mengoperasikan sistem komputer, sedangkan hardware adalah perangkat keras dan software adalah perangkat lunak."
+      },
+      {
+        topic: "Sistem Komputer",
+        q: "Perhatikan daftar perangkat berikut: (1) Scanner, (2) Proyektor, (3) Microphone, (4) Printer, (5) Keyboard. Perangkat yang termasuk alat masukan (Input Device) ditunjukkan oleh nomor...",
+        options: ["(1), (2), dan (3)", "(1), (3), dan (5)", "(2), (3), dan (4)", "(2), (4), dan (5)"],
+        answer: 1,
+        exp: "Scanner (memindai dokumen), Microphone (memasukkan suara), dan Keyboard (mengetik karakter) adalah perangkat input. Proyektor dan Printer adalah perangkat output."
+      },
+      {
+        topic: "Sistem Komputer",
+        q: "Bagian di dalam CPU (Central Processing Unit) yang bertugas melakukan seluruh operasi perhitungan matematika serta perbandingan logika adalah...",
+        options: ["Control Unit (CU)", "Arithmetic Logic Unit (ALU)", "Random Access Memory (RAM)", "Power Supply Unit (PSU)"],
+        answer: 1,
+        exp: "ALU (Arithmetic Logic Unit) menjalankan operasi aritmatika (tambah, kurang, kali, bagi) dan operasi logika (lebih besar, sama dengan, dll.)."
+      },
+      {
+        topic: "Sistem Komputer",
+        q: "Ketika listrik tiba-tiba padam dan komputer belum menggunakan UPS, data yang sedang dikerjakan dan belum disimpan akan hilang karena memori utama bersifat volatile. Memori yang dimaksud adalah...",
+        options: ["Hard Disk Drive (HDD)", "Solid State Drive (SSD)", "RAM (Random Access Memory)", "Flashdisk"],
+        answer: 2,
+        exp: "RAM bersifat volatile (sementara), artinya data di dalamnya hanya tersimpan selama dialiri arus listrik."
+      },
+      {
+        topic: "Sistem Komputer",
+        q: "Perangkat keras keluaran (Output Device) yang berfungsi menampilkan tampilan layar komputer ke bidang layar lebar agar dapat dilihat oleh seluruh siswa di kelas adalah...",
+        options: ["Webcam", "Proyektor LCD", "Touchpad", "Barcode Reader"],
+        answer: 1,
+        exp: "Proyektor LCD memproyeksikan keluaran visual dari komputer ke layar besar."
+      },
+      {
+        topic: "Sistem Komputer",
+        q: "Perangkat lunak utama yang bertugas mengelola seluruh sumber daya perangkat keras dan menjadi jembatan penghubung antara pengguna dengan aplikasi adalah...",
+        options: ["Sistem Operasi (Operating System)", "Perangkat Lunak Pengolah Kata", "Perangkat Lunak Presentasi", "Aplikasi Peramban (Browser)"],
+        answer: 0,
+        exp: "Sistem Operasi (seperti Windows, Linux, macOS, Android) mengatur manajemen memori, prosesor, perangkat input/output, dan menjalankan aplikasi."
+      },
+      {
+        topic: "Sistem Komputer",
+        q: "Manakah pasangan perangkat lunak berikut yang seluruhnya termasuk ke dalam kelompok Perangkat Lunak Aplikasi?",
+        options: [
+          "Windows 11, Linux Ubuntu, dan Android",
+          "Microsoft Excel, Google Chrome, dan Canva",
+          "macOS, LibreOffice Calc, dan iOS",
+          "Windows 10, Mozilla Firefox, dan Ubuntu"
+        ],
+        answer: 1,
+        exp: "Microsoft Excel (pengolah angka), Google Chrome (peramban web), dan Canva (desain grafis) adalah perangkat lunak aplikasi untuk tugas spesifik pengguna."
+      },
+      {
+        topic: "Sistem Komputer",
+        q: "Komputer memproses informasi menggunakan sistem bilangan biner (basis 2). Jika terdapat kode biner 1010, nilai bilangan desimalnya adalah...",
+        options: ["8", "10", "12", "14"],
+        answer: 1,
+        exp: "Konversi biner 1010 ke desimal: (1 × 8) + (0 × 4) + (1 × 2) + (0 × 1) = 8 + 0 + 2 + 0 = 10."
+      },
+      {
+        topic: "Sistem Komputer",
+        q: "Urutan satuan kapasitas penyimpanan data digital dari yang terkecil hingga yang terbesar adalah...",
+        options: [
+          "Byte → Megabyte (MB) → Kilobyte (KB) → Gigabyte (GB)",
+          "Byte → Kilobyte (KB) → Megabyte (MB) → Gigabyte (GB)",
+          "Kilobyte (KB) → Byte → Gigabyte (GB) → Megabyte (MB)",
+          "Gigabyte (GB) → Megabyte (MB) → Kilobyte (KB) → Byte"
+        ],
+        answer: 1,
+        exp: "Urutan satuan data dari kecil ke besar: Bit → Byte → Kilobyte (KB) → Megabyte (MB) → Gigabyte (GB) → Terabyte (TB)."
+      },
+      {
+        topic: "Sistem Komputer",
+        q: "Saat menyalakan komputer di laboratorium, lampu indikator CPU menyala dan kipas berputar normal, tetapi layar monitor tetap gelap (tidak ada tampilan). Langkah pemeriksaan awal yang paling tepat adalah...",
+        options: [
+          "Menginstal ulang sistem operasi komputer",
+          "Memeriksa sambungan kabel daya monitor dan kabel HDMI/VGA ke CPU",
+          "Mengganti keyboard dan mouse dengan yang baru",
+          "Menghapus seluruh file di dalam harddisk"
+        ],
+        answer: 1,
+        exp: "Layar gelap saat CPU menyala umumnya disebabkan oleh kabel monitor (daya atau HDMI/VGA) yang longgar atau monitor belum dinyalakan."
+      },
+
+      // --- 10 SOAL PERKAKAS PENGOLAH DATA (SPREADSHEET) ---
+      {
+        topic: "Perkakas Pengolah Data",
+        q: "Pada aplikasi pengolah lembar kerja (Spreadsheet), kotak persegi panjang yang merupakan titik pertemuan antara kolom D dan baris ke-7 disebut...",
+        options: ["Range D7", "Sel (Cell) D7", "Tabel 7D", "Sheet D7"],
+        answer: 1,
+        exp: "Pertemuan antara satu kolom (huruf) dan satu baris (angka) disebut Sel (Cell), ditulis dengan nama kolom diikuti nomor baris (D7)."
+      },
+      {
+        topic: "Perkakas Pengolah Data",
+        q: "Setiap penulisan rumus atau fungsi pada aplikasi spreadsheet (seperti Microsoft Excel atau Google Sheets) wajib diawali dengan karakter...",
+        options: ["Tanda pagar (#)", "Tanda sama dengan (=)", "Tanda bintang (*)", "Tanda petik (\")"],
+        answer: 1,
+        exp: "Tanda sama dengan (=) memberi tahu aplikasi spreadsheet bahwa karakter berikutnya adalah rumus perhitungan, bukan teks biasa."
+      },
+      {
+        topic: "Perkakas Pengolah Data",
+        q: "Sekumpulan sel yang dipilih secara berurutan mulai dari sel B2 sampai dengan sel B15 dalam rumus spreadsheet dituliskan sebagai...",
+        options: ["B2-B15", "B2;B15", "B2:B15", "B2/B15"],
+        answer: 2,
+        exp: "Tanda titik dua (:) digunakan untuk menyatakan rentang sel (Range) dari sel awal hingga sel akhir, yaitu B2:B15."
+      },
+      {
+        topic: "Perkakas Pengolah Data",
+        q: "Perhatikan tabel nilai praktik Informatika berikut! Rumus yang tepat untuk mengisi sel C6 (Total Nilai) adalah...",
+        table: `
+          <table class="sheet-table">
+            <tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+            <tr><th>1</th><td>No</td><td>Nama Siswa</td><td>Nilai</td></tr>
+            <tr><th>2</th><td>1</td><td class="left">Alya</td><td>85</td></tr>
+            <tr><th>3</th><td>2</td><td class="left">Bagas</td><td>90</td></tr>
+            <tr><th>4</th><td>3</td><td class="left">Citra</td><td>78</td></tr>
+            <tr><th>5</th><td>4</td><td class="left">Dimas</td><td>87</td></tr>
+            <tr><th>6</th><td colspan="2"><strong>Total Nilai</strong></td><td class="formula-cell">?</td></tr>
+          </table>
+        `,
+        options: ["=COUNT(C2:C5)", "=SUM(C2:C5)", "=AVERAGE(C2:C5)", "=MAX(C2:C5)"],
+        answer: 1,
+        exp: "Fungsi =SUM(C2:C5) digunakan untuk menjumlahkan seluruh angka pada rentang sel C2 sampai C5."
+      },
+      {
+        topic: "Perkakas Pengolah Data",
+        q: "Berdasarkan tabel nilai pada soal sebelumnya (nilai pada sel C2 sampai C5 adalah 85, 90, 78, dan 87), rumus untuk menghitung nilai rata-rata kelas adalah...",
+        options: ["=AVERAGE(C2:C5)", "=SUM(C2:C5)", "=MIN(C2:C5)", "=MEDIAN(C2:C5)"],
+        answer: 0,
+        exp: "Fungsi =AVERAGE(C2:C5) menghitung nilai rata-rata aritmatika dari sekumpulan data angka."
+      },
+      {
+        topic: "Perkakas Pengolah Data",
+        q: "Seorang guru ingin mengetahui nilai tertinggi dari daftar nilai ujian 32 siswa yang berada pada sel D2 sampai D33. Fungsi yang paling tepat digunakan adalah...",
+        options: ["=HIGH(D2:D33)", "=TOP(D2:D33)", "=MAX(D2:D33)", "=SUM(D2:D33)"],
+        answer: 2,
+        exp: "Fungsi =MAX(range) mencari nilai angka terbesar/tertinggi dalam suatu rentang sel, sedangkan =MIN(range) mencari nilai terendah."
+      },
+      {
+        topic: "Perkakas Pengolah Data",
+        q: "Pada daftar hadir kegiatan ekstrakurikuler di rentang sel E2:E25, terdapat sel berisi angka skor dan beberapa sel kosong bagi siswa yang tidak hadir. Fungsi untuk menghitung berapa banyak sel yang terisi angka adalah...",
+        options: ["=COUNT(E2:E25)", "=SUM(E2:E25)", "=AVERAGE(E2:E25)", "=IF(E2:E25)"],
+        answer: 0,
+        exp: "Fungsi =COUNT(range) menghitung jumlah sel yang berisi data angka di dalam rentang yang ditentukan."
+      },
+      {
+        topic: "Perkakas Pengolah Data",
+        q: "Perhatikan tabel ketuntasan belajar berikut (KKTP = 75). Rumus fungsi logika pada sel C2 agar muncul keterangan 'Tuntas' jika nilai minimal 75 dan 'Remedial' jika di bawah 75 adalah...",
+        table: `
+          <table class="sheet-table">
+            <tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+            <tr><th>1</th><td>Nama</td><td>Nilai</td><td>Keterangan</td></tr>
+            <tr><th>2</th><td class="left">Nadia</td><td>82</td><td class="formula-cell">?</td></tr>
+            <tr><th>3</th><td class="left">Rizky</td><td>70</td><td>Remedial</td></tr>
+          </table>
+        `,
+        options: [
+          '=IF(B2>=75;"Tuntas";"Remedial")',
+          '=IF(B2<75;"Tuntas";"Remedial")',
+          '=SUM(B2>=75;"Tuntas";"Remedial")',
+          '=COUNT(B2>=75;"Tuntas";"Remedial")'
+        ],
+        answer: 0,
+        exp: "Sintaks fungsi logika adalah =IF(uji_logika; nilai_jika_benar; nilai_jika_salah). Karena KKTP minimal 75, uji logikanya adalah B2>=75."
+      },
+      {
+        topic: "Perkakas Pengolah Data",
+        q: "Saat menyalin rumus ke baris di bawahnya menggunakan fitur AutoFill, alamat sel acuan sering ikut bergeser. Agar alamat sel acuan (misalnya sel B1) tetap terkunci dan tidak berubah saat rumus disalin, penulisan yang benar adalah...",
+        options: ["#B#1", "$B$1", "@B@1", "&B&1"],
+        answer: 1,
+        exp: "Tanda dolar ($) di depan huruf kolom dan nomor baris ($B$1) menjadikan alamat sel bersifat absolut (terkunci) saat disalin."
+      },
+      {
+        topic: "Perkakas Pengolah Data",
+        q: "Ketua OSIS ingin menyajikan data persentase siswa yang memilih masing-masing cabang lomba classmeeting (Futsal, Basket, Tenis Meja, E-Sport) agar terlihat proporsi bagian terhadap keseluruhan 100%. Jenis grafik (Chart) yang paling sesuai adalah...",
+        options: ["Pie Chart (Diagram Lingkaran)", "Scatter Plot (Diagram Pencar)", "Line Chart (Diagram Garis)", "Radar Chart"],
+        answer: 0,
+        exp: "Pie Chart (Diagram Lingkaran) paling efektif untuk menampilkan proporsi atau persentase bagian-bagian terhadap satu keseluruhan."
+      }
+    ];
+
+    // ================= STATE APLIKASI =================
+    const DEFAULT_PIN = "1234";
+    let currentIndex = 0;
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    let doubtFlags = new Array(QUESTIONS.length).fill(false);
+    let timeLeft = 30 * 60; // 30 menit
+    let timerInterval = null;
+    let startTime = null;
+    let studentData = { nama: "", kelas: "" };
+    let lastResultPayload = null;
+
+    // Cek parameter ?webhook= dari URL link siswa
+    window.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const urlWebhook = params.get("webhook");
+      if (urlWebhook) {
+        localStorage.setItem("cbt_inf7_webhook", urlWebhook);
+      }
+      updateHomeWebhookStatus();
+    });
+
+    function getWebhookUrl() {
+      return localStorage.getItem("cbt_inf7_webhook") || "";
+    }
+
+    function updateHomeWebhookStatus() {
+      const el = document.getElementById("webhookStatusHome");
+      const url = getWebhookUrl();
+      if (url) {
+        el.innerHTML = `<span style="color: var(--success); font-weight: 600;">🟢 Terhubung ke Google Drive Guru</span> (Rekap otomatis aktif)`;
+      } else {
+        el.innerHTML = `<span style="color: var(--warning); font-weight: 600;">🟡 Mode Lokal</span> (Hubungkan URL Drive di Pengaturan Guru agar nilai terkumpul otomatis)`;
+      }
+    }
+
+    // ================= NAVIGASI & MODAL =================
+    function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+    function openTeacherAuth() {
+      const pin = prompt("Masukkan PIN Guru (default: 1234):");
+      if (pin === DEFAULT_PIN) {
+        document.getElementById("webhookInput").value = getWebhookUrl();
+        document.getElementById("teacherFeedback").textContent = "";
+        openModal("teacherModal");
+      } else if (pin !== null) {
+        alert("PIN salah!");
+      }
+    }
+
+    async function saveWebhook() {
+      const val = document.getElementById("webhookInput").value.trim();
+      const fb = document.getElementById("teacherFeedback");
+      if (!val || !val.startsWith("https://script.google.com/")) {
+        fb.style.color = "var(--danger)";
+        fb.textContent = "Masukkan URL Web App Google Apps Script yang valid (diawali https://script.google.com/).";
+        return;
+      }
+      localStorage.setItem("cbt_inf7_webhook", val);
+      updateHomeWebhookStatus();
+      fb.style.color = "var(--primary)";
+      fb.textContent = "⏳ Mengirim data uji coba ke Google Sheets...";
+
+      try {
+        await fetch(val, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            timestamp: new Date().toLocaleString("id-ID"),
+            nama: "TES KONEKSI GURU",
+            kelas: "7A",
+            skorAkhir: 100,
+            predikat: "Tes Sistem",
+            benar: 20,
+            salah: 0,
+            skorSisKom: 100,
+            skorPengolahData: 100,
+            durasi: "00:01"
+          })
+        });
+        fb.style.color = "var(--success)";
+        fb.textContent = "✅ Tersimpan! Silakan cek tab 'Rekap_Semua' dan '7A' di Google Sheets Anda.";
+      } catch (e) {
+        fb.style.color = "var(--danger)";
+        fb.textContent = "Gagal menghubungi server. Periksa koneksi internet Anda.";
+      }
+    }
+
+    function copyStudentLink() {
+      const webhook = getWebhookUrl();
+      if (!webhook) {
+        alert("Simpan URL Web App terlebih dahulu sebelum menyalin link siswa.");
+        return;
+      }
+      const baseUrl = window.location.origin + window.location.pathname;
+      const shareUrl = `${baseUrl}?webhook=${encodeURIComponent(webhook)}`;
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        alert("Link Ujian Siswa berhasil disalin!\n\nBagikan link ini ke siswa rombel 7A–7I:\n" + shareUrl);
+      });
+    }
+
+    // ================= MULAI UJIAN =================
+    function startExam() {
+      const nama = document.getElementById("studentName").value.trim();
+      const kelas = document.getElementById("studentClass").value;
+
+      if (!nama) {
+        alert("Silakan isi Nama Lengkap terlebih dahulu.");
+        document.getElementById("studentName").focus();
+        return;
+      }
+      if (!kelas) {
+        alert("Silakan pilih Rombel / Kelas (7A - 7I).");
+        document.getElementById("studentClass").focus();
+        return;
+      }
+
+      studentData = { nama, kelas };
+      startTime = Date.now();
+      document.getElementById("startView").classList.add("hidden");
+      document.getElementById("examView").classList.remove("hidden");
+      document.getElementById("studentBadge").textContent = `${nama} (${kelas})`;
+
+      renderNavGrid();
+      renderQuestion(0);
+      startTimer();
+    }
+
+    function startTimer() {
+      const timerEl = document.getElementById("timerDisplay");
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+        const secs = String(timeLeft % 60).padStart(2, "0");
+        timerEl.textContent = `${mins}:${secs}`;
+
+        if (timeLeft <= 120) timerEl.classList.add("danger");
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert("Waktu pengerjaan habis! Jawaban Anda akan dikumpulkan otomatis.");
+          finishExam();
+        }
+      }, 1000);
+    }
+
+    // ================= RENDER SOAL & NAVIGATOR =================
+    function renderNavGrid() {
+      const grid = document.getElementById("numGrid");
+      grid.innerHTML = "";
+      QUESTIONS.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "num-btn";
+        btn.textContent = idx + 1;
+        if (idx === currentIndex) btn.classList.add("active");
+        if (doubtFlags[idx]) btn.classList.add("doubt");
+        else if (userAnswers[idx] !== null) btn.classList.add("answered");
+        btn.onclick = () => renderQuestion(idx);
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderQuestion(idx) {
+      currentIndex = idx;
+      const item = QUESTIONS[idx];
+      document.getElementById("questionCounter").textContent = `Soal ${idx + 1} dari ${QUESTIONS.length}`;
+      document.getElementById("topicTag").textContent = item.topic;
+      document.getElementById("questionText").textContent = item.q;
+
+      const mediaEl = document.getElementById("questionMedia");
+      if (item.table) {
+        mediaEl.innerHTML = item.table;
+        mediaEl.classList.remove("hidden");
+      } else {
+        mediaEl.innerHTML = "";
+        mediaEl.classList.add("hidden");
+      }
+
+      const answeredCount = userAnswers.filter(a => a !== null).length;
+      document.getElementById("progressFill").style.width = `${(answeredCount / QUESTIONS.length) * 100}%`;
+
+      const letters = ["A", "B", "C", "D"];
+      const optContainer = document.getElementById("optionsContainer");
+      optContainer.innerHTML = "";
+
+      item.options.forEach((optText, optIdx) => {
+        const div = document.createElement("div");
+        div.className = "option-item" + (userAnswers[idx] === optIdx ? " selected" : "");
+        div.innerHTML = `
+          <span class="option-letter">${letters[optIdx]}</span>
+          <span>${optText}</span>
+        `;
+        div.onclick = () => {
+          userAnswers[idx] = optIdx;
+          renderQuestion(idx);
+        };
+        optContainer.appendChild(div);
+      });
+
+      document.getElementById("prevBtn").disabled = idx === 0;
+      document.getElementById("nextBtn").textContent = idx === QUESTIONS.length - 1 ? "Selesai →" : "Selanjutnya →";
+      document.getElementById("doubtBtn").textContent = doubtFlags[idx] ? "🚩 Hapus Ragu-ragu" : "🚩 Tandai Ragu-ragu";
+
+      renderNavGrid();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) renderQuestion(currentIndex - 1);
+    }
+
+    function nextQuestion() {
+      if (currentIndex < QUESTIONS.length - 1) {
+        renderQuestion(currentIndex + 1);
+      } else {
+        confirmSubmit();
+      }
+    }
+
+    function toggleDoubt() {
+      doubtFlags[currentIndex] = !doubtFlags[currentIndex];
+      renderQuestion(currentIndex);
+    }
+
+    function confirmSubmit() {
+      const unanswered = userAnswers.filter(a => a === null).length;
+      const doubts = doubtFlags.filter(Boolean).length;
+      let msg = `Anda telah menjawab ${QUESTIONS.length - unanswered} dari ${QUESTIONS.length} soal.`;
+      if (unanswered > 0) msg += ` Masih ada ${unanswered} soal belum dijawab.`;
+      if (doubts > 0) msg += ` Terdapat ${doubts} soal bertanda ragu-ragu.`;
+      document.getElementById("confirmSummary").textContent = msg;
+      openModal("confirmModal");
+    }
+
+    // ================= PENILAIAN & KIRIM KE GOOGLE DRIVE =================
+    function finishExam() {
+      closeModal("confirmModal");
+      clearInterval(timerInterval);
+
+      let correct = 0;
+      let sisKomCorrect = 0;
+      let dataCorrect = 0;
+
+      QUESTIONS.forEach((item, idx) => {
+        if (userAnswers[idx] === item.answer) {
+          correct++;
+          if (item.topic === "Sistem Komputer") sisKomCorrect++;
+          else dataCorrect++;
+        }
+      });
+
+      const wrong = QUESTIONS.length - correct;
+      const skorAkhir = Math.round((correct / QUESTIONS.length) * 100);
+      const skorSisKom = Math.round((sisKomCorrect / 10) * 100);
+      const skorPengolahData = Math.round((dataCorrect / 10) * 100);
+
+      let predikat = "Perlu Bimbingan";
+      if (skorAkhir >= 90) predikat = "Sangat Baik (A)";
+      else if (skorAkhir >= 75) predikat = "Baik / Tuntas (B)";
+      else if (skorAkhir >= 60) predikat = "Cukup (C)";
+
+      const elapsedSec = Math.max(1, Math.floor((Date.now() - startTime) / 1000));
+      const durasi = `${String(Math.floor(elapsedSec / 60)).padStart(2, "0")}:${String(elapsedSec % 60).padStart(2, "0")}`;
+
+      lastResultPayload = {
+        timestamp: new Date().toLocaleString("id-ID"),
+        nama: studentData.nama,
+        kelas: studentData.kelas,
+        skorAkhir,
+        predikat,
+        benar: correct,
+        salah: wrong,
+        skorSisKom,
+        skorPengolahData,
+        durasi
+      };
+
+      document.getElementById("examView").classList.add("hidden");
+      document.getElementById("resultView").classList.remove("hidden");
+
+      document.getElementById("resultStudentInfo").textContent = `${studentData.nama} • Kelas ${studentData.kelas} • Durasi ${durasi}`;
+      document.getElementById("finalScore").textContent = skorAkhir;
+      document.getElementById("predicateBadge").textContent = `Predikat: ${predikat}`;
+      document.getElementById("statCorrect").textContent = correct;
+      document.getElementById("statWrong").textContent = wrong;
+      document.getElementById("statSisKom").textContent = `${skorSisKom}%`;
+      document.getElementById("statSpreadsheet").textContent = `${skorPengolahData}%`;
+
+      filterReview("all");
+      sendToGoogleDrive();
+    }
+
+    async function sendToGoogleDrive() {
+      const banner = document.getElementById("syncBanner");
+      const text = document.getElementById("syncText");
+      const retryBtn = document.getElementById("retrySyncBtn");
+      const webhookUrl = getWebhookUrl();
+
+      if (!webhookUrl) {
+        banner.className = "sync-banner sync-warn no-print";
+        text.textContent = "⚠️ Link Google Drive Guru belum diatur. Silakan unduh CSV sebagai bukti hasil.";
+        return;
+      }
+
+      banner.className = "sync-banner sync-pending no-print";
+      text.textContent = "⏳ Mengirim hasil evaluasi ke Google Drive Guru...";
+      retryBtn.classList.add("hidden");
+
+      try {
+        await fetch(webhookUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(lastResultPayload)
+        });
+        banner.className = "sync-banner sync-ok no-print";
+        text.textContent = `✅ Nilai berhasil terkirim otomatis ke Google Drive Guru (Tab Rekap_Semua & ${lastResultPayload.kelas}).`;
+      } catch (err) {
+        banner.className = "sync-banner sync-warn no-print";
+        text.textContent = "❌ Gagal mengirim ke Google Drive (periksa koneksi internet).";
+        retryBtn.classList.remove("hidden");
+      }
+    }
+
+    function filterReview(mode) {
+      const container = document.getElementById("reviewContainer");
+      container.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      QUESTIONS.forEach((item, idx) => {
+        const isCorrect = userAnswers[idx] === item.answer;
+        if (mode === "wrong" && isCorrect) return;
+
+        const userAnsText = userAnswers[idx] !== null
+          ? `${letters[userAnswers[idx]]}. ${item.options[userAnswers[idx]]}`
+          : "Tidak dijawab";
+        const correctAnsText = `${letters[item.answer]}. ${item.options[item.answer]}`;
+
+        const div = document.createElement("div");
+        div.className = `review-item ${isCorrect ? "correct" : "wrong"}`;
+        div.innerHTML = `
+          <div style="display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.82rem; font-weight: 700;">
+            <span>Soal #${idx + 1} (${item.topic})</span>
+            <span style="color: ${isCorrect ? "var(--success)" : "var(--danger)"};">
+              ${isCorrect ? "✔ Benar" : "✖ Salah"}
+            </span>
+          </div>
+          <p style="font-weight: 600; margin-bottom: 8px;">${item.q}</p>
+          <p style="font-size: 0.88rem;">Jawaban Anda: <strong>${userAnsText}</strong></p>
+          ${!isCorrect ? `<p style="font-size: 0.88rem; color: var(--success);">Kunci Jawaban: <strong>${correctAnsText}</strong></p>` : ""}
+          <div class="explanation"><strong>Pembahasan:</strong> ${item.exp}</div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function downloadCSV() {
+      if (!lastResultPayload) return;
+      const p = lastResultPayload;
+      const csvContent = [
+        ["Waktu Submit", "Nama Lengkap", "Rombel", "Nilai Akhir", "Predikat", "Benar", "Salah", "Sistem Komputer", "Pengolah Data", "Durasi"].join(","),
+        [
+          `"${p.timestamp}"`,
+          `"${p.nama}"`,
+          `"${p.kelas}"`,
+          p.skorAkhir,
+          `"${p.predikat}"`,
+          p.benar,
+          p.salah,
+          p.skorSisKom,
+          p.skorPengolahData,
+          `"${p.durasi}"`
+        ].join(",")
+      ].join("\n");
+
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Hasil_CBT_${p.kelas}_${p.nama.replace(/\s+/g, "_")}.csv`;
+      a.click();
+    }
+  </script>
+</body>
+</html>
